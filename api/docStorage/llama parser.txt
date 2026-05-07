@@ -1,0 +1,21 @@
+Introduction to Llama Parser
+
+Llama Parser is a document parsing tool designed to convert complex documents into structured, LLM-ready data.
+
+It is part of the LlamaIndex ecosystem, built to improve data ingestion for AI applications.
+
+The parser can handle PDFs, Word files, and other document formats with high accuracy.
+
+It extracts text, tables, images, and layout information while preserving structure.
+
+Llama Parser is especially useful for Retrieval-Augmented Generation (RAG) systems.
+
+It supports advanced parsing modes such as layout-aware and structured extraction.
+
+The tool improves downstream tasks like question answering and document search.
+
+It reduces preprocessing effort when building AI-powered document workflows.
+
+Developers can integrate it easily into Python-based AI pipelines.
+
+Overall, Llama Parser enhances document understanding for modern AI applications.

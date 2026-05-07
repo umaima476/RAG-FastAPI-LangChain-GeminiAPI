@@ -1,0 +1,14 @@
+python 3.13   
+fastapi
+uvicorn
+dotenv
+langchain_chroma
+python-multipart
+langchain
+langchain_openai
+langchain_community
+langchain_core
+langchain_chroma
+langchain_text_splitters
+unstructured
+unstructured-inference

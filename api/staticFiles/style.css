@@ -1,0 +1,366 @@
+/* 1. Global Reset & Layout */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #F5F5DC; /* Cream */
+    color: #000000; /* Black text */
+    height: 100vh;
+    display: flex;
+    overflow: hidden; /* Prevents double scrollbars */
+}
+
+.app-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* 2. Sidebar (Sections 1 & 2) */
+.sidebar {
+    width: 350px;
+    height: 100vh; /* Ensures the sidebar takes the full height of the viewport */
+    background-color: #800020; /* Burgundy */
+    color: #F5F5DC; /* Cream */
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid #5a0016;
+    padding: 20px;
+    gap: 25px;
+    
+    /* SCROLLBAR LOGIC */
+    overflow-y: auto; /* Adds a vertical scrollbar only when content exceeds height */
+    overflow-x: hidden; /* Prevents awkward horizontal shifting */
+}
+/* Customize the width of the scrollbar */
+.sidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+/* The background of the scrollbar area */
+.sidebar::-webkit-scrollbar-track {
+    background: #5a0016; /* Slightly darker burgundy */
+}
+
+/* The draggable handle */
+.sidebar::-webkit-scrollbar-thumb {
+    background: #F5F5DC; /* Cream color to match your text */
+    border-radius: 10px;
+}
+
+/* The handle on hover */
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #e2e2b8; /* Slightly darker cream on hover */
+}
+
+.sidebar h2, .sidebar h3 {
+    color: #F5F5DC;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(245, 245, 220, 0.3);
+    padding-bottom: 5px;
+}
+
+/* Section 1: Upload Area */
+.upload-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.file-drop-zone {
+    border: 2px dashed #F5F5DC;
+    padding: 15px;
+    text-align: center;
+    margin-bottom: 10px;
+    border-radius: 5px;
+}
+
+#fileInput {
+    width: 100%;
+    font-size: 12px;
+}
+
+/* Section 2: File List Area */
+.file-list-section {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+}
+
+.file-list-section h3{
+    color: #800020;
+}
+
+#fileList {
+    list-style: none;
+    padding: 0;
+}
+
+.file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 12px;
+    margin-bottom: 8px;
+    border: 1px solid #eee;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.file-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.file-name {
+    font-weight: bold;
+    color: black;
+    font-size: 0.95rem;
+}
+
+.file-id {
+    font-size: 0.75rem;
+    color: #888;
+    font-family: monospace;
+}
+
+.delete-btn {
+    background-color: #ff4757;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.3s;
+}
+
+.delete-btn:hover {
+    background-color: #ff6b81;
+}
+
+/* 3. Main Chat Section (Section 3) */
+.chat-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #F5F5DC; /* Cream */
+}
+
+.chat-header {
+    padding: 15px 30px;
+    background: #fff;
+    border-bottom: 1px solid #dcdca0;
+    font-weight: bold;
+    color: #800020;
+}
+
+.chat-window {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* 4. Messages */
+.msg {
+    max-width: 75%;
+    padding: 12px 18px;
+    border-radius: 15px;
+    line-height: 1.5;
+    font-size: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.user {
+    align-self: flex-end;
+    background: #800020; /* Burgundy */
+    color: #F5F5DC; /* Cream text */
+    border-bottom-right-radius: 2px;
+}
+
+.ai {
+    align-self: flex-start;
+    background: #fff;
+    color: #000;
+    border: 1px solid #dcdca0;
+    border-bottom-left-radius: 2px;
+}
+
+/* 5. Input Area */
+.input-area {
+    padding: 25px;
+    background: #fff;
+    border-top: 1px solid #dcdca0;
+    display: flex;
+    gap: 15px;
+}
+
+#user-input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    background: #fdfdfd;
+    color: #000;
+    outline: none;
+    resize: none; /* Prevents manual resizing handle */
+    overflow-y: hidden;
+    min-height: 40px;
+    max-height: 200px; /* Limits growth so it doesn't take over the screen */
+    width: 100%;
+}
+.input-area textarea {
+    width: 100%;
+    min-height: 40px;      /* Starting height */
+    max-height: 200px;     /* Maximum height before scrolling starts */
+    padding: 10px;
+    resize: none;          /* Disable manual resize handle */
+    overflow-y: auto;      /* Show scrollbar only when max-height is hit */
+    line-height: 1.5;
+    border-radius: 8px;
+    transition: height 0.1s ease; /* Smooth growth */
+}
+/* Style for the container added by renderSourceChips */
+.ai .source-wrapper {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed #800020;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+/* Style for the individual chips */
+.source-chip {
+    background: #800020;
+    color: #F5F5DC;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.1s;
+}
+
+.source-chip:hover {
+    transform: scale(1.05);
+    background: #a30029;
+}
+#user-input:focus {
+    border-color: #800020;
+}
+
+/* 6. Buttons */
+button {
+    background-color: #800020;
+    color: #F5F5DC;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background-color: #a00028;
+}
+
+.status-area {
+    font-size: 12px;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+
+.loading { color: #856404; background: #fff3cd; padding: 8px; border-left: 4px solid #ffeeba; }
+.success { color: white; background: #d4edda; padding: 8px; border-left: 4px solid #c3e6cb; }
+.error   { color: #721c24; background: #f8d7da; padding: 8px; border-left: 4px solid #f5c6cb; }
+.info    { color: #0c5460; background: #d1ecf1; padding: 8px; }
+
+.progress-wrapper {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 20px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 25px;
+    background-color: #4caf50;
+    text-align: center;
+    line-height: 25px;
+    color: white;
+    transition: width 0.5s ease-in-out;
+    font-size: 14px;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3498db;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Style the AI bubble content */
+.msg.ai {
+    line-height: 1.5;
+    background-color: #f0f2f5;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+.msg.ai ul {
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+.msg.ai li {
+    margin-bottom: 5px;
+}
+
+.msg.ai strong {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.msg.ai p {
+    margin-bottom: 10px;
+}
+/* Add this to your CSS */
+#progressBar {
+    transition: width 0.4s ease-in-out;
+}
+
+/* Ensure the sidebar doesn't look cramped */
+#sidebar {
+    min-width: 250px;
+    max-width: 350px;
+    box-shadow: -2px 0 5px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    margin-left: 10px;
+}
+
+/* Ensure the source chips look like buttons */
+.source-chip:hover {
+    background-color: #5a0016 !important; /* Darker burgundy */
+    transform: translateY(-1px);
+}

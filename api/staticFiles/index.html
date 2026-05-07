@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Knowledge Base Chat</title>
+    <link rel="stylesheet" href="api/staticFiles/style.css">
+    <script src="api/staticFiles/script.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Knowledge Base</h2>
+            </div>
+
+            <section class="upload-section">
+                <h3>Upload New</h3>
+                
+                <form id="uploadForm">
+                    <div class="file-drop-zone">
+                        <input type="file" name="file" accept=".txt, .pdf" required id="fileInput">
+                        <p>Click or drag .txt file</p>
+                    </div>
+                    <button type="submit" id="uploadBtn">Upload Document</button>
+                </form>
+
+                <div id="loaderView" style="display: none; text-align: center; margin-top: 20px;">
+                    <div class="spinner"></div>
+                    <p id="statusText">Starting...</p>
+                    <div class="progress-wrapper">
+                        <div id="progressBar" class="progress-bar">0%</div>
+                    </div>
+                </div>
+
+                <div id="uploadStatus" class="status-area"></div>
+            </section>
+
+            <section class="file-list-section">
+                <h3>Your Documents</h3>
+                <ul id="fileList">
+                    </ul>
+            </section>
+        </aside>
+
+        <main class="chat-section">
+            <header class="chat-header">
+                <span class="status-dot"></span>
+                <span>AI Assistant (RAG Mode)</span>
+            </header>
+
+            <div class="main-container" style="display: flex; gap: 10px; height: 80vh;">
+                <div id="chat-window" class="chat-window" style="flex: 2; overflow-y: auto;">
+                    <div class="msg ai">Hello! Upload a text file and ask me anything about it.</div>
+                </div>
+
+                <div id="sidebar" class="sidebar" style="color:  #800020; flex: 1; border-left: 1px solid #ccc; padding: 15px; display: none; background: #f9f9f9;">
+                    <hr>
+                    <h3>Chunk Details</h3>
+                    <div id="sidebar-content">
+                            <p style="color: gray;">Click a source chip to see details.</p>
+                        </div>
+                    </div>
+            </div>
+
+            <div class="input-area">
+                <textarea id="user-input" placeholder="Ask your data..." rows="1" autofocus></textarea>
+                <button id="send-btn">Send</button>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
